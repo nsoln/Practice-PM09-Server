@@ -46,7 +46,7 @@ class OrderController
             return;
         }
         $medicines = pg_fetch_all($result);
-       foreach ($medicines as $medicine) {
+        foreach ($medicines as $medicine) {
             $result= pg_query_params(
                 $conn,
                 "INSERT INTO order_medicines (order_id, medicine_id, quantity)

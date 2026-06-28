@@ -13,7 +13,6 @@ require_once __DIR__ . '/../vendor/autoload.php';
 require __DIR__ . '/../config/database.php';
 require __DIR__ . '/../controllers/ItemController.php';
 require __DIR__ . '/../controllers/BasketController.php';
-require __DIR__ . '/../controllers/CustomerController.php';
 require __DIR__ . '/../controllers/AuthController.php';
 require __DIR__ . '/../controllers/OrderController.php';
 
@@ -32,9 +31,6 @@ elseif ($path === '/api/add/basket' && $method === 'POST') {
 } 
 elseif ($path === '/api/basketItems' && $method === 'GET') {
     BasketController::getItemsBasket($conn);
-} 
-elseif ($path === '/api/customers' && $method === 'GET') {
-    CustomerController::getCustomers($conn);
 } 
 elseif ($path === '/api/auth/register' && $method === 'POST') { 
     AuthController::registerCustomer($conn);
@@ -57,3 +53,4 @@ else {
         "message" => "Not found"
     ]);
 }
+
